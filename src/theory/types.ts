@@ -15,12 +15,6 @@ export interface MusicContextOptions {
   accidentalPreference?: AccidentalPreference;
 }
 
-export interface ScaleDegree {
-  number: number;
-  romanNumeral: string;
-  note: PitchClass;
-}
-
 export interface ChordDefinition {
   symbol: string;
   root: PitchClass;

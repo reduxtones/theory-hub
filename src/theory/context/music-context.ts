@@ -4,10 +4,10 @@ import type {
   MusicContextOptions,
   PitchClass,
   ScaleContext,
-  ScaleDegree,
 } from "../types";
 
 import { createScaleContext, harmonizeMajorScale } from "../scales";
+import { ScaleDegreeContext } from "./scale-degree-context";
 
 export class MusicContext {
   public readonly tonic: PitchClass;
@@ -47,7 +47,7 @@ export class MusicContext {
     };
   }
 
-  public degree(number: number): ScaleDegree {
+  public degree(number: number): ScaleDegreeContext {
     if (!Number.isInteger(number)) {
       throw new Error(`Scale degree must be an integer. Received: ${number}`);
     }
@@ -58,11 +58,7 @@ export class MusicContext {
       );
     }
 
-    return {
-      number,
-      romanNumeral: String(number),
-      note: this.notes[number - 1],
-    };
+    return new ScaleDegreeContext(this, number);
   }
 
   public triads(): DiatonicChord[] {
