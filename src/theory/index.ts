@@ -5,7 +5,6 @@ export type {
   MusicContextOptions,
   PitchClass,
   ScaleContext,
-  ScaleDegree,
   ScientificPitch,
 } from "./types";
 
@@ -18,4 +17,4 @@ export {
 
 export { createScaleContext, harmonizeMajorScale } from "./scales";
 
-export { MusicContext } from "./context";
+export { MusicContext, ScaleDegreeContext } from "./context";

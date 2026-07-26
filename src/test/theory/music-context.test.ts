@@ -21,11 +21,11 @@ describe("MusicContext", () => {
 
   it("returns a scale degree", () => {
     const context = MusicContext.inKey("C", "major");
+    const fifth = context.degree(5);
 
-    expect(context.degree(5)).toMatchObject({
-      number: 5,
-      note: "G",
-    });
+    expect(fifth.number()).toBe(5);
+    expect(fifth.note()).toBe("G");
+    expect(fifth.interval()).toBe("P5");
   });
 
   it("rejects an invalid scale degree", () => {
