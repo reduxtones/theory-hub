@@ -1,6 +1,7 @@
 import { Interval } from "tonal";
 
 import type { PitchClass } from "../types";
+import { ChordContext } from "./chord-context";
 import type { MusicContext } from "./music-context";
 
 /**
@@ -42,6 +43,18 @@ export class ScaleDegreeContext {
     }
 
     return toConventionalIntervalName(interval);
+  }
+
+  /** Constructs the diatonic triad rooted on this scale degree. */
+  public triad(): ChordContext {
+    const notes = Array.from({ length: 3 }, (_, index) => {
+      const noteIndex =
+        (this.#number - 1 + index * 2) % this.#context.notes.length;
+
+      return this.#context.notes[noteIndex];
+    });
+
+    return ChordContext.fromNotes(this.#context, notes);
   }
 
   /** Returns the following scale degree, wrapping from the last degree to one. */
