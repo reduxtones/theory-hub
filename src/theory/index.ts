@@ -1,6 +1,7 @@
 export type {
   AccidentalPreference,
   ChordDefinition,
+  ChordQuality,
   DiatonicChord,
   MusicContextOptions,
   PitchClass,
@@ -17,4 +18,4 @@ export {
 
 export { createScaleContext, harmonizeMajorScale } from "./scales";
 
-export { MusicContext, ScaleDegreeContext } from "./context";
+export { ChordContext, MusicContext, ScaleDegreeContext } from "./context";

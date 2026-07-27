@@ -1,5 +1,11 @@
 export type PitchClass = string;
 export type ScientificPitch = string;
+export type ChordQuality =
+  | "major"
+  | "minor"
+  | "diminished"
+  | "augmented"
+  | "unknown";
 
 export type AccidentalPreference = "sharp" | "flat" | "key-aware";
 

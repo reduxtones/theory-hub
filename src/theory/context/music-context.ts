@@ -7,6 +7,7 @@ import type {
 } from "../types";
 
 import { createScaleContext, harmonizeMajorScale } from "../scales";
+import { ChordContext } from "./chord-context";
 import { ScaleDegreeContext } from "./scale-degree-context";
 
 export class MusicContext {
@@ -45,6 +46,10 @@ export class MusicContext {
       scaleType: this.scaleType,
       notes: [...this.notes],
     };
+  }
+
+  public chord(symbol: string): ChordContext {
+    return ChordContext.fromSymbol(this, symbol);
   }
 
   public degree(number: number): ScaleDegreeContext {
